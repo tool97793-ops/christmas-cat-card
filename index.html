@@ -195,9 +195,6 @@ h1 .hl{background:#fff;padding:1px 9px;box-shadow:5px 5px 0 var(--ink);display:i
 .preview-box b{font-size:18px}
 .seller-actions{position:fixed;right:14px;bottom:calc(14px + var(--safe-b));width:auto;background:var(--paper2);border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);padding:6px;z-index:7;transition:transform .3s ease,opacity .3s ease}.seller-actions.bar-hidden{transform:translateY(150%);opacity:0;pointer-events:none}.seller-actions.expanded{width:min(360px,calc(100vw - 28px));border-radius:18px;padding:10px}
 .actions-main{display:flex;gap:8px}.actions-main .btn{flex:1;padding:10px 16px;font-size:15px;white-space:nowrap}
-#actionsToggle{flex:none;border:3px solid var(--ink);background:#fff;border-radius:999px;padding:0 16px;font-weight:1000}
-.seller-actions .more{display:none;gap:10px;margin-top:10px}
-.seller-actions.expanded .more{display:grid}
 .preview-overlay{position:absolute;inset:0;z-index:90;background:#2b2b26;display:none;flex-direction:column}
 .preview-overlay.open{display:flex}
 .preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + var(--safe-t)) 14px 10px;color:#fff;font-weight:1000}
@@ -295,6 +292,14 @@ p,.lead{line-height:1.75}
  .make{margin-top:12px}
  .gift{width:160px;height:160px;transform:scale(.9)}
 }
+/* v5.2 share fix: prominent copy panel, no hidden more-menu */
+.share-panel{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:5px 5px 0 var(--ink)}
+.share-panel .btn{display:block;width:100%;padding:16px 12px;font-size:19px}
+.share-panel .share-sub{font-size:13px;font-weight:800;color:#6b6455;line-height:1.6;margin:10px 0 8px;text-align:center}
+.share-panel .link-out{display:block;resize:none;font-family:inherit;color:var(--ink);-webkit-user-select:text;user-select:text}
+.share-panel .share-row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.seller-actions{left:14px;right:14px;width:auto;border-radius:999px;padding:6px}
+.seller-actions .actions-main .btn{flex:1;padding:13px 8px;font-size:16px}
 </style></head><body>
 <main class="phone" id="phone">
 <canvas id="snow" aria-hidden="true"></canvas><canvas id="confetti" aria-hidden="true"></canvas>
@@ -385,7 +390,13 @@ p,.lead{line-height:1.75}
 <aside class="seller" id="seller" aria-label="编辑贺卡">
 <button class="smallbtn" id="sellerClose" type="button">返回贺卡</button>
 <h2>编辑贺卡</h2>
-<p>卖家填写：选好双动物、文字、信纸、字体、兑换券，生成收件人链接。收件人链接会自动隐藏编辑入口。链接包含名字和信件内容，不要填敏感信息。</p><p class="seller-tip">先点右下角「保存并预览」看一遍收件人效果，不满意关掉继续改，可反复改、反复预览。下滑时保存按钮会自动躲开，停下或上滑就回来。</p><button class="smallbtn pv-toggle" id="pvToggle" type="button" aria-expanded="true">收起封面预览</button>
+<div class="share-panel">
+<button class="btn red" id="copyTopBtn" type="button">复制收件人链接发给TA</button>
+<p class="share-sub">改完点上面这个大按钮，链接会自动复制，粘贴发给对方就行。<br>对方打开就是你改好的样子，看不到编辑入口。</p>
+<textarea class="link-out" id="linkOut" readonly rows="3" placeholder="点上面按钮后，链接会出现在这里。复制不了就长按这里全选复制。" aria-label="收件人链接"></textarea>
+<div class="share-row"><span class="hintline" id="linkHint">还没生成链接</span><button class="smallbtn" id="continueBtn" type="button">保存草稿</button></div>
+</div>
+<p>填写顺序：文字 → 双动物 → 长信 → 兑换券 → 外观。改完先点底部「保存并预览」看收件人效果，满意了点「复制收件人链接发给TA」。链接里包含名字和信件内容，不要填敏感信息。</p><button class="smallbtn pv-toggle" id="pvToggle" type="button" aria-expanded="true">收起封面预览</button>
 <div class="preview-box" id="previewBox" aria-label="封面预览">
 <div class="duo"><figure><img id="pvFrom" alt=""><figcaption id="pvCapFrom"></figcaption></figure>
 <div class="heart-mid" aria-hidden="true">♥</div>
@@ -473,14 +484,9 @@ p,.lead{line-height:1.75}
 </details>
 
 <div class="seller-actions" id="sellerActions">
-<div class="actions-main"><button class="btn red" id="previewBtn" type="button">保存并预览</button>
-<button id="actionsToggle" type="button" aria-expanded="false" aria-label="展开更多操作">更多 ▾</button></div>
-<div class="more">
-<button class="btn" type="submit">复制收件人链接</button>
-<button class="smallbtn" id="continueBtn" type="button">保存草稿，继续编辑</button>
-<div class="link-out" id="linkOut">生成的链接会显示在这里</div>
-<div class="hintline" id="linkHint"></div>
-</div></div>
+<div class="actions-main"><button class="btn" id="previewBtn" type="button">保存并预览</button>
+<button class="btn red" type="submit">复制收件人链接发给TA</button></div>
+</div>
 </form></aside>
 <div class="preview-overlay" id="previewOverlay" aria-label="收件人预览">
 <div class="preview-bar"><span>已保存 · 收件人效果预览</span><button id="previewClose" type="button">关闭预览，返回编辑</button></div>
@@ -528,30 +534,108 @@ const presets={
   coupons:["hug","date","forgive"]}
 };
 function clampPet(v,d){const n=parseInt(v);return n>=1&&n<=6?n:d}
+/* v5.2 packed share link: only differences from preset, coupons by id,
+   LZ-compressed + base64url in a single ?d= param. Old multi-param links still parse below. */
+const FONT_LIST=["round","song","hei","serif"],THEME_LIST=["cream","pink","green","red"],
+ MUSIC_LIST=["playful","calm","none"],PBG_LIST=["cream","green","pink","blue","red"];
+function packBytes(b){/* bitstream LZSS: literal=1+8 bits, match=1+12+4 bits, 2-byte length header */
+ const out=[b.length>>8,b.length&255];let acc=0,nbits=0;
+ const put=(v,n)=>{acc=(acc<<n)|v;nbits+=n;while(nbits>=8){nbits-=8;out.push((acc>>nbits)&255)}acc&=(1<<nbits)-1};
+ const idx=new Map(),key=i=>(b[i]<<16)|(b[i+1]<<8)|b[i+2];
+ const add=i=>{if(i+2>=b.length)return;const k=key(i);let a=idx.get(k);if(!a){a=[];idx.set(k,a)}a.push(i)};
+ let i=0;
+ while(i<b.length){let bestLen=0,bestOff=0;
+  if(i+2<b.length){const a=idx.get(key(i))||[];
+   for(let t=a.length-1,c=0;t>=0&&c<64;t--,c++){const p=a[t],off=i-p;
+    if(off<=0||off>4096)continue;
+    let len=0;while(len<18&&i+len<b.length&&b[p+len]===b[i+len])len++;
+    if(len>bestLen){bestLen=len;bestOff=off;if(len>=18)break}}}
+  if(bestLen>=3){put(1,1);put(bestOff-1,12);put(bestLen-3,4);
+   for(let j=0;j<bestLen;j++)add(i+j);i+=bestLen}
+  else{put(0,1);put(b[i],8);add(i);i++}}
+ if(nbits)out.push((acc<<(8-nbits))&255);
+ return new Uint8Array(out)}
+function unpackBytes(b){if(b.length<2)throw new Error("bad packed link");
+ const total=(b[0]<<8)|b[1],out=[];let pos=2,acc=0,nbits=0;
+ const get=n=>{while(nbits<n){if(pos>=b.length)throw new Error("bad packed link");
+   acc=(acc<<8)|b[pos++];nbits+=8}
+  nbits-=n;const v=(acc>>nbits)&((1<<n)-1);acc&=(1<<nbits)-1;return v};
+ while(out.length<total){
+  if(get(1)===0)out.push(get(8));
+  else{const off=get(12)+1,len=get(4)+3;
+   if(off>out.length)throw new Error("bad packed link");
+   for(let j=0;j<len;j++)out.push(out[out.length-off])}}
+ return new Uint8Array(out.slice(0,total))}
+const B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function b64urlEncode(b){let s="";for(let i=0;i<b.length;i+=3){const a=b[i],c=i+1<b.length?b[i+1]:0,d=i+2<b.length?b[i+2]:0;
+ s+=B64[a>>2]+B64[((a&3)<<4)|(c>>4)]+(i+1<b.length?B64[((c&15)<<2)|(d>>6)]:"")+(i+2<b.length?B64[d&63]:"")}return s}
+function b64urlDecode(s){const rev={};for(let i=0;i<64;i++)rev[B64[i]]=i;const out=[];let acc=0,bits=0;
+ for(const ch of s){if(!(ch in rev))throw new Error("bad packed link");acc=(acc<<6)|rev[ch];bits+=6;
+  if(bits>=8){bits-=8;out.push((acc>>bits)&255)}}return new Uint8Array(out)}
+function encodeCardData(d){const p=presets[d.mode],o={};
+ if(d.mode==="couple")o.m=1;
+ const diff=(k,v,def)=>{if(v!==def&&v!==""&&v!=null)o[k]=v};
+ diff("t",d.to,p.to);diff("f",d.from,p.from);diff("r",d.rel,p.rel);diff("w",d.wish,p.wish);
+ diff("1",d.phrase1,"Hi，{to}");diff("2",d.phrase2,"圣诞快乐");diff("3",d.phrase3,"愿你被爱包围");
+ diff("c",d.code,"");diff("s",d.sign,"");diff("a",d.date,"");
+ if(JSON.stringify(d.letter)!==JSON.stringify(p.letter))o.l=d.letter;
+ if(d.petFrom!==1)o.pf=d.petFrom;if(d.petTo!==5)o.pt=d.petTo;
+ if(String(d.paper)!=="1")o.pa=+d.paper;if(String(d.cover)!=="1")o.cv=+d.cover;
+ if(d.font!=="round")o.fo=FONT_LIST.indexOf(d.font);
+ if(d.theme!=="cream")o.th=THEME_LIST.indexOf(d.theme);
+ if(d.music!=="playful")o.mu=MUSIC_LIST.indexOf(d.music);
+ if((d.pbg||"green")!=="green")o.bg=PBG_LIST.indexOf(d.pbg);
+ const cpIds=d.coupons.map(c=>c.id);
+ const cpCustom=d.coupons.some(c=>{const l=COUPON_LIB.find(x=>x[0]===c.id);return !l||c.title!==l[2]||c.desc!==l[3]});
+ if(cpIds.join(",")!==p.coupons.join(",")||cpCustom)
+  o.cp=d.coupons.map(c=>{const l=COUPON_LIB.find(x=>x[0]===c.id);
+   return l&&c.title===l[2]&&c.desc===l[3]?c.id:[c.id,c.title,c.desc]});
+ if((d.stickers||[]).join(",")!=="0,2,8")o.st=d.stickers;
+ return b64urlEncode(packBytes(new TextEncoder().encode(JSON.stringify(o))))}
+function decodeCardData(s){try{return JSON.parse(new TextDecoder().decode(unpackBytes(b64urlDecode(s))))}catch(e){return null}}
+function couponById(id,title,desc){const l=COUPON_LIB.find(x=>x[0]===id);
+ return l?{id,title:title||l[2],desc:desc||l[3],img:l[4]}:null}
 function parseCoupons(){
  const raw=params.get("cp");
- if(raw){const out=raw.split("|").map(s=>{const[a,b,c]=s.split(":");const lib=COUPON_LIB.find(x=>x[0]===a);
-   return lib?{id:a,title:decodeURIComponent(b||lib[2]),desc:decodeURIComponent(c||lib[3]),img:lib[4]}:null}).filter(Boolean);
+ if(raw){const out=raw.split("|").map(s=>{const[a,b,c]=s.split(":");
+   return couponById(a,b?decodeURIComponent(b):"",c?decodeURIComponent(c):"")}).filter(Boolean);
   if(out.length)return out.slice(0,3)}
  return null;
 }
-const mode=params.get("mode")==="couple"?"couple":"bestie";
+const pay=params.get("d")?decodeCardData(params.get("d")):null;
+const mode=pay?(pay.m?"couple":"bestie"):(params.get("mode")==="couple"?"couple":"bestie");
 const base=presets[mode];
-const cfg={
+const packedCoupons=(()=>{if(!pay||!Array.isArray(pay.cp))return base.coupons.map(id=>couponById(id));
+ const out=pay.cp.map(e=>Array.isArray(e)?couponById(e[0],e[1],e[2]):couponById(e)).filter(Boolean).slice(0,3);
+ return out.length?out:base.coupons.map(id=>couponById(id))})();
+const cfg=pay?{
+ mode,to:pay.t||base.to,from:pay.f||base.from,rel:pay.r||base.rel,wish:pay.w||base.wish,
+ code:pay.c||"",phrase1:pay["1"]||"Hi，{to}",phrase2:pay["2"]||"圣诞快乐",phrase3:pay["3"]||"愿你被爱包围",
+ pbg:PBG_LIST[pay.bg]||"green",sign:pay.s||"",date:pay.a||"",
+ petFrom:clampPet(pay.pf,1),petTo:clampPet(pay.pt,5),
+ paper:["1","2","3","4"].includes(String(pay.pa))?String(pay.pa):"1",
+ font:FONT_LIST[pay.fo]||"round",theme:THEME_LIST[pay.th]||"cream",
+ cover:["1","2","3"].includes(String(pay.cv))?String(pay.cv):"1",
+ music:MUSIC_LIST[pay.mu]||"playful",
+ letter:Array.isArray(pay.l)&&pay.l.length?pay.l:base.letter,
+ coupons:packedCoupons,
+ stickers:Array.isArray(pay.st)?pay.st.filter(n=>n>=0&&n<12).slice(0,5):[0,2,8],
+ edit:false
+}:{
  mode,to:params.get("to")||base.to,from:params.get("from")||base.from,
  rel:params.get("rel")||base.rel,wish:params.get("wish")||base.wish,
  code:params.get("code")||"",
  phrase1:params.get("p1")||"Hi，{to}",phrase2:params.get("p2")||params.get("phrase")||"圣诞快乐",phrase3:params.get("p3")||"愿你被爱包围",
- pbg:["cream","green","pink","blue","red"].includes(params.get("pbg"))?params.get("pbg"):"green",
+ pbg:PBG_LIST.includes(params.get("pbg"))?params.get("pbg"):"green",
  sign:params.get("sign")||"",date:params.get("date")||"",
  petFrom:clampPet(params.get("pf"),1),petTo:clampPet(params.get("pt"),5),
  paper:["1","2","3","4"].includes(params.get("paper"))?params.get("paper"):"1",
- font:["round","song","hei","serif"].includes(params.get("font"))?params.get("font"):"round",
- theme:["cream","pink","green","red"].includes(params.get("theme"))?params.get("theme"):"cream",
+ font:FONT_LIST.includes(params.get("font"))?params.get("font"):"round",
+ theme:THEME_LIST.includes(params.get("theme"))?params.get("theme"):"cream",
  cover:["1","2","3"].includes(params.get("cover"))?params.get("cover"):"1",
- music:["playful","calm","none"].includes(params.get("music"))?params.get("music"):"playful",
+ music:MUSIC_LIST.includes(params.get("music"))?params.get("music"):"playful",
  letter:params.get("letter")?params.get("letter").split("|").filter(Boolean):base.letter,
- coupons:parseCoupons()||base.coupons.map(id=>{const l=COUPON_LIB.find(x=>x[0]===id);return{id,title:l[2],desc:l[3],img:l[4]}}),
+ coupons:parseCoupons()||base.coupons.map(id=>couponById(id)),
  stickers:(params.get("st")||"0,2,8").split(",").map(Number).filter(n=>n>=0&&n<12).slice(0,5),
  edit:params.get("edit")!=="0"
 };
@@ -773,11 +857,19 @@ gift.addEventListener("click",()=>{if(taps>=3)return;taps++;
  if(taps===3){setTimeout(()=>{gift.classList.add("open");burst(90)},260);
   setTimeout(()=>go(4),1250)}});
 /* save/share */
-async function copyText(text){try{await navigator.clipboard.writeText(text);return true}
- catch(e){const ta=document.createElement("textarea");ta.value=text;
-  document.body.appendChild(ta);ta.select();let ok=false;
-  try{ok=document.execCommand("copy")}catch(_){}
-  ta.remove();return ok}}
+function copySync(text,el){/* 微信内 clipboard 常失败: 先同步选中+execCommand, 必须在点击手势内完成 */
+ const ta=el||document.createElement("textarea");
+ if(!el){ta.value=text;ta.setAttribute("readonly","");
+  ta.style.cssText="position:fixed;top:0;left:0;width:60%;font-size:16px;opacity:.01;z-index:9999";
+  document.body.appendChild(ta)}
+ let ok=false;
+ try{ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,text.length);
+  ok=document.execCommand("copy")}catch(_){}
+ if(!el)ta.remove();
+ return ok}
+async function copyText(text,el){
+ if(copySync(text,el))return true;
+ try{await navigator.clipboard.writeText(text);return true}catch(e){return false}}
 $("#shareBtn").addEventListener("click",async()=>{
  const data={title:document.title,text:`${cfg.to}，圣诞快乐。猫猫事务所给你送来一份礼物。`,url:location.href};
  if(navigator.share){try{await navigator.share(data);return}
@@ -925,35 +1017,29 @@ function sellerData(){const m=ed.mode,p=presets[m];
    return{id,title:l[2],desc:l[3],img:l[4]}}),
   stickers:ed.stickers}}
 function buildLink(d){const u=new URL(location.href);u.search="";u.hash="";
- const s=u.searchParams;
- s.set("edit","0");s.set("mode",d.mode);s.set("to",d.to);s.set("from",d.from);
- s.set("pf",d.petFrom);s.set("pt",d.petTo);
- if(d.rel)s.set("rel",d.rel);if(d.wish)s.set("wish",d.wish);
- if(d.phrase1&&d.phrase1!=="Hi，{to}")s.set("p1",d.phrase1);
- if(d.phrase2&&d.phrase2!=="圣诞快乐")s.set("p2",d.phrase2);
- if(d.phrase3&&d.phrase3!=="愿你被爱包围")s.set("p3",d.phrase3);
- s.set("pbg",d.pbg||"green");
- if(d.sign)s.set("sign",d.sign);if(d.date)s.set("date",d.date);
- if(d.code)s.set("code",d.code);
- s.set("paper",d.paper);s.set("font",d.font);s.set("theme",d.theme);
- s.set("cover",d.cover);s.set("music",d.music);
- s.set("letter",d.letter.join("|"));
- s.set("cp",d.coupons.map(c=>`${c.id}:${encodeURIComponent(c.title)}:${encodeURIComponent(c.desc)}`).join("|"));
- if(d.stickers.length)s.set("st",d.stickers.join(","));
+ u.searchParams.set("d",encodeCardData(d));
  return u.toString()}
-$("#sellerForm").addEventListener("submit",async e=>{e.preventDefault();
+function showLink(link){const out=$("#linkOut");out.value=link;
+ $("#linkHint").textContent=(location.protocol==="file:"?"现在是本地文件，部署到网址后链接才能发给收件人。":"")
+  +`链接 ${link.length} 字符`+(link.length>800?"，信有点长，微信里发之前先自己点开试一下。":"，长度正常。");
+ return out}
+async function doCopyLink(){
  if(ed.coupons.length!==3){toast(`兑换券要选满3张，现在${ed.coupons.length}张`);return}
  const link=buildLink(saveDraft());
- $("#linkOut").textContent=link;
- $("#linkHint").textContent=
-  (location.protocol==="file:"?"现在是本地文件，部署到网址后链接才能发给收件人。":"收件人打开不会看到编辑入口。")
-  +`链接长度 ${link.length} 字符`+(link.length>1800?"，偏长，建议缩短长信。":"，长度正常。");
- toast(await copyText(link)?"已保存，收件人链接已复制":"链接已生成，复制失败请长按复制")});
+ const out=showLink(link);
+ const ok=await copyText(link,out);
+ if(ok){toast("链接已复制，去微信粘贴发给TA吧")}
+ else{out.focus();out.select();out.setSelectionRange(0,link.length);
+  toast("自动复制没成功，链接已全选，长按它选「复制」");
+  seller.scrollTo({top:0,behavior:"smooth"})}}
+$("#sellerForm").addEventListener("submit",e=>{e.preventDefault();doCopyLink()});
+$("#copyTopBtn").addEventListener("click",doCopyLink);
+$("#linkOut").addEventListener("click",e=>{const t=e.currentTarget;if(t.value){t.select();t.setSelectionRange(0,t.value.length)}});
 function openPreview(){
  if(ed.coupons.length!==3){toast(`兑换券要选满3张，现在${ed.coupons.length}张`);return}
  const data=saveDraft();
  const link=buildLink(data);
- $("#linkOut").textContent=link;
+ showLink(link);
  const query=new URL(link).search.slice(1);
  const frame=$("#previewFrame");
  frame.removeAttribute("srcdoc");
@@ -973,11 +1059,10 @@ function closePreview(){
  seller.classList.add("open")}
 $("#previewBtn").addEventListener("click",openPreview);
 $("#previewClose").addEventListener("click",closePreview);
-$("#actionsToggle").addEventListener("click",()=>{const a=$("#sellerActions"),open=a.classList.toggle("expanded");$("#actionsToggle").setAttribute("aria-expanded",open);$("#actionsToggle").textContent=open?"收起 ▴":"更多 ▾"});
 $("#pvToggle").addEventListener("click",()=>{const b=$("#previewBox"),c=b.classList.toggle("collapsed");$("#pvToggle").setAttribute("aria-expanded",!c);$("#pvToggle").textContent=c?"展开封面预览":"收起封面预览"});
 let lastSellerY=0,barTimer=null;
 seller.addEventListener("scroll",()=>{const a=$("#sellerActions"),y=seller.scrollTop,nearBottom=y+seller.clientHeight>=seller.scrollHeight-80;
- if(a.classList.contains("expanded")||nearBottom||y<lastSellerY-4){a.classList.remove("bar-hidden")}
+ if(nearBottom||y<lastSellerY-4){a.classList.remove("bar-hidden")}
  else if(y>lastSellerY+4&&y>120){a.classList.add("bar-hidden")}
  lastSellerY=y;clearTimeout(barTimer);barTimer=setTimeout(()=>a.classList.remove("bar-hidden"),800)},{passive:true});
 $("#continueBtn").addEventListener("click",()=>{
