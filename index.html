@@ -252,6 +252,49 @@ p,.lead{line-height:1.75}
 .cover-wrap.style1{background:radial-gradient(rgba(184,58,46,.16) 1.6px,transparent 1.8px) 0 0/26px 26px,var(--paper2)}
 .kicker{letter-spacing:.14em}
 @media(prefers-reduced-motion:reduce){.duo img,.duo-mini img,.heart-mid{animation:none!important}.scene .page>*,.scene .cover-copy>*,.scene .final>*,#letterBody p{opacity:1!important;transform:none!important}.cert-stamp{opacity:.92;transform:rotate(12deg)}.polaroid:before{display:none}}
+
+/* v5.1 fixes: sticky next buttons, compact cert/coupons, editor groups open, small-screen final */
+.scene.scroll .page>.btn[data-next],.letter-wrap>.btn[data-next]{position:sticky;bottom:calc(14px + var(--safe-b));z-index:20;align-self:center;margin-top:auto}
+.letter-wrap>.btn[data-next]{display:block;margin-left:auto;margin-right:auto}
+.group>summary::after{content:"点这里展开 ▾";background:var(--ink);color:var(--paper2);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:1000}
+.group[open]>summary::after{content:"收起 ▴";background:#e8dcb8;color:var(--ink)}
+@media(max-height:900px){
+ .scene[data-scene="4"] .page{padding-top:calc(58px + var(--safe-t));padding-bottom:calc(18px + var(--safe-b))}
+ .scene[data-scene="4"] .page h2{font-size:32px;margin:8px 0 8px}
+ .cert-card{margin-top:10px;padding:12px 14px}
+ .cert-card .duo img{max-height:15dvh}
+ .cert-card strong{font-size:19px;margin-top:5px}
+ .cert-card p{line-height:1.55;margin-top:5px;font-size:15px}
+ .coupons{margin:14px 0 12px}
+ .coupon{height:132px}
+ .face img{width:44px;height:44px}
+ .letter-wrap{padding-top:calc(58px + var(--safe-t))}
+ .paper{padding:28px 24px 24px}
+ .paper h2{font-size:30px;margin:10px 0 12px}
+ .paper p{font-size:16px;line-height:1.85;margin-bottom:14px}
+ .letter-stickers img{width:46px;height:46px}
+}
+@media(max-height:720px){
+ .scene[data-scene="4"] .page{padding-top:calc(54px + var(--safe-t))}
+ .scene[data-scene="4"] .page h2{font-size:28px}
+ .cert-card .duo img{max-height:12dvh}
+ .cert-card p{font-size:14px}
+ .coupon{height:118px}
+ .face{padding:7px 5px}.face img{width:38px;height:38px}.face b{font-size:14px}
+ .btn{padding:12px 24px}
+}
+@media(max-width:360px) and (max-height:640px){
+ .final{padding:calc(54px + var(--safe-t)) 18px calc(16px + var(--safe-b))}
+ .polaroid{padding:10px 10px 14px;margin-bottom:16px}
+ .polaroid .duo{padding:8px 4px}
+ .polaroid .duo img{max-height:23dvh}
+ .polaroid strong{font-size:19px;margin-top:9px}
+ .polaroid span{font-size:14px;margin-top:3px}
+ .actions{gap:9px}.actions .row{gap:8px}
+ .actions .btn{padding:11px 22px;font-size:16px}
+ .make{margin-top:12px}
+ .gift{width:160px;height:160px;transform:scale(.9)}
+}
 </style></head><body>
 <main class="phone" id="phone">
 <canvas id="snow" aria-hidden="true"></canvas><canvas id="confetti" aria-hidden="true"></canvas>
@@ -370,13 +413,13 @@ p,.lead{line-height:1.75}
 <div class="hintline">可用 {to} 代表收卡人、{from} 代表送卡人；留空会用默认句。短句聚字最清楚。</div></div>
 
 </details>
-<details class="group"><summary>② 双动物形象</summary>
+<details class="group" open><summary>② 双动物形象</summary>
 <div class="field"><label>送卡人动物</label><div class="pet-grid" id="petFromGrid"></div></div>
 <div class="field"><label>收卡人动物</label><div class="pet-grid" id="petToGrid"></div></div>
 <button class="smallbtn" type="button" id="swapPets">交换两只动物位置</button>
 
 </details>
-<details class="group"><summary>③ 长信与信纸</summary>
+<details class="group" open><summary>③ 长信与信纸</summary>
 <div class="field"><label for="fLetter">长信正文（每行一段，最多600字）</label>
 <textarea id="fLetter" maxlength="600"></textarea>
 <div class="hintline" id="letterCount"></div></div>
@@ -391,13 +434,13 @@ p,.lead{line-height:1.75}
 <button type="button" class="chip" data-v="4">牛皮手账</button></div></div>
 
 </details>
-<details class="group"><summary>④ 兑换券（勾选3张）</summary>
+<details class="group" open><summary>④ 兑换券（勾选3张）</summary>
 <div class="field"><div class="coupon-lib" id="couponLib"></div>
 <div class="hintline" id="couponHint"></div>
 <div class="cp-edit" id="couponEdit"></div></div>
 
 </details>
-<details class="group"><summary>⑤ 外观与音乐</summary>
+<details class="group" open><summary>⑤ 外观与音乐</summary>
 <div class="field"><label>字体</label><div class="chips" id="fontChips">
 <button type="button" class="chip" data-v="round">圆润手写感</button>
 <button type="button" class="chip" data-v="song">清秀宋体</button>
